@@ -189,6 +189,25 @@ select *
 from producto p
 where p.precio  >= (select avg(p2.precio) from producto p2  where p2.id_fabricante = p.id_fabricante);
 
+SELECT nombre, precio, id_fabricante
+FROM producto prod WHERE EXISTS (
+SELECT * FROM producto WHERE prod.precio >= (
+         SELECT AVG(precio) FROM producto p WHERE p.id_fabricante = prod.id_fabricante));
+         
+/*otro ejemplo de usuo del operador exits en la subconsultas
+utilizando la base de datos ejemplo_exists, se pide
+*/
+
+/*que tipo de tienda esta presente en una o mas ciudades*/
+
+use ejemplo_exists;
+
+select store_type
+from stores
+where exists (select * from cities_stores
+			   where cities_stores.store_type = stores.store_type);
+
+
 
 
 
